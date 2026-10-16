@@ -14,11 +14,11 @@ export default function VisionMission() {
       title="A local fund that treats temporary hardship as solvable, not defining."
       className="bg-white"
     >
-      <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+      <div className="mission-content">
         <p className="max-w-2xl text-xl leading-9 text-ink/72" data-reveal>
-          Microan exists to make neighbor-backed credit simple, humane, and accountable. Long term, the fund aims to become a durable source of first-response capital for local entrepreneurs, workers, students, and families facing short liquidity gaps.
+          Microan exists to make community-backed credit for small businesses simple, humane, and accountable. Long term, the fund aims to become a durable source of first-response capital for local entrepreneurs and small business owners facing short liquidity gaps.
         </p>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
           {pillars.map((pillar, index) => (
             <article className="pillar-card" data-reveal style={{ transitionDelay: `${index * 70}ms` }} key={pillar.title}>
               <svg className="mb-7 h-8 w-8 text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

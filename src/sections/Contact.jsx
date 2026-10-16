@@ -23,7 +23,6 @@ export default function Contact() {
       title="Have a question about donating, borrowing, or local partnerships?"
       className="relative overflow-hidden"
     >
-      <div className="contact-aura" aria-hidden="true" />
       <div className="grid gap-4 md:grid-cols-2" data-reveal>
         {contactOptions.map((option) => (
           <a className="contact-card" href={option.href} key={option.label}>

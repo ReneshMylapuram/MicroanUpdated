@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="max-w-md">
           <Logo />
           <p className="mt-5 text-base leading-7 text-ink/70">
-            Microan turns community donations into small, transparent loans that help local people stay solvent, independent, and moving.
+            Microan turns community donations into small, transparent loans that help small businesses stay solvent, independent, and moving.
           </p>
         </div>
         <nav className="flex flex-wrap gap-3 text-sm font-medium" aria-label="Footer navigation">

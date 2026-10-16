@@ -1,10 +1,10 @@
 /*
   Microan design system
-  - Color tokens: deep teal #1E4B4A, sage #A8C3A0, paper #FBFCF8, white #FFFFFF, ink #183130.
+  - Color tokens: yellow #ffe17c, charcoal #171e19, sage #b7c6c2, white, black.
   - Spacing scale: roomy section padding (72-128px), 24px card gaps, 16px compact gaps, max content width 1180px.
-  - Radius scale: 16px for compact controls, 20px for cards, 28px for soft feature panels, 999px for pills.
+  - Borders: 2px black; hard offset shadows; geometric controls.
   - Motion: single IntersectionObserver reveal class; 460ms ease-out fade/slide, with reduced-motion support in CSS.
-  - Data: placeholder fund metrics live in /src/data/fundData.js. TODO: connect to fund data API.
+  - Data: user-supplied fund metrics and explicitly modeled savings in /src/data/fundData.js.
 */
 
 import { useEffect } from 'react';

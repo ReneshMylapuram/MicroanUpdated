@@ -4,22 +4,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        teal: '#1E4B4A',
-        sage: '#A8C3A0',
-        paper: '#FBFCF8',
-        mist: '#EEF4EC',
-        ink: '#183130',
+        teal: '#171e19',
+        sage: '#b7c6c2',
+        paper: '#ffe17c',
+        mist: '#b7c6c2',
+        ink: '#171e19',
       },
       fontFamily: {
-        sans: ['Inter', 'Manrope', 'Avenir Next', 'Segoe UI', 'Arial', 'sans-serif'],
+        sans: ['Satoshi', 'Segoe UI', 'Arial', 'sans-serif'],
       },
       borderRadius: {
-        soft: '20px',
-        bubble: '28px',
+        soft: '12px',
+        bubble: '12px',
       },
       boxShadow: {
-        soft: '0 24px 70px rgba(30, 75, 74, 0.12)',
-        card: '0 12px 40px rgba(30, 75, 74, 0.10)',
+        soft: '8px 8px 0 #000000',
+        card: '4px 4px 0 #000000',
       },
     },
   },

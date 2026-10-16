@@ -1,51 +1,58 @@
+﻿import { useState } from 'react';
 import Logo from '../components/Logo.jsx';
+import { allocationData, credibilityMarkers, deployedCapital, formatCurrency, fundMetrics, interestRateLabel } from '../data/fundData.js';
 
-const DONATE_URL = 'https://buy.stripe.com/test_dRmdR33ra7ZzdkSgiL1Nu00';
+const APPLY_URL = 'https://form.typeform.com/to/Pk4s5hJj';
+const links = [['dashboard', 'Transparency'], ['mission', 'Mission'], ['process', 'Process'], ['impact', 'Impact'], ['contact', 'Contact']];
 
 export default function Hero() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [marqueePaused, setMarqueePaused] = useState(false);
   return (
-    <header id="top" className="relative isolate overflow-hidden px-5 pb-24 pt-6 sm:px-8 lg:pb-32">
-      <div className="soft-ribbon" aria-hidden="true" />
-      <div className="floating-loop loop-one" aria-hidden="true" />
-      <div className="floating-loop loop-two" aria-hidden="true" />
-
-      <nav className="mx-auto flex max-w-[1180px] items-center justify-between rounded-full border border-teal/10 bg-white/80 p-2 pl-4 shadow-sm backdrop-blur" aria-label="Main navigation">
-        <Logo />
-        <div className="hidden items-center gap-2 md:flex">
-          <a className="nav-pill" href="#dashboard">Transparency</a>
-          <a className="nav-pill" href="#mission">Mission</a>
-          <a className="nav-pill" href="#process">Process</a>
-          <a className="nav-pill" href="#impact">Impact</a>
-          <a className="nav-pill" href="#contact">Contact</a>
+    <header id="top" className="site-hero">
+      <a href="#dashboard" className="skip-link">Skip to main content</a>
+      <nav className="site-nav" aria-label="Main navigation" onKeyDown={(event) => {
+        if (event.key === 'Escape') { setMenuOpen(false); event.currentTarget.querySelector('.menu-toggle').focus(); }
+      }}>
+        <div className="nav-inner">
+          <Logo />
+          <div className="desktop-links">{links.map(([id, label]) => <a className="nav-pill" href={`#${id}`} key={id}>{label}</a>)}</div>
+          <div className="nav-actions">
+            <a className="btn-primary" href={APPLY_URL} target="_blank" rel="noopener noreferrer">Apply <span aria-hidden="true">↗</span></a>
+            <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
+          </div>
         </div>
-        <a className="btn-primary" href={DONATE_URL} target="_blank" rel="noopener noreferrer">Donate</a>
+        <div id="mobile-menu" className="mobile-menu" hidden={!menuOpen}>
+          {links.map(([id, label]) => <a className="nav-pill" href={`#${id}`} key={id} onClick={() => setMenuOpen(false)}>{label}</a>)}
+        </div>
       </nav>
-
-      <div className="mx-auto grid max-w-[1180px] items-center gap-12 pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:pt-28">
-        <div data-reveal>
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.24em] text-teal/70">Community capital, locally accountable</p>
-          <h1 className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[0.01em] text-teal sm:text-7xl lg:text-[88px]">
-            Small loans that keep neighbors moving.
-          </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-ink/72 sm:text-xl">
-            Microan provides low-interest 2-3% liquidity loans to local people and small businesses, funded entirely by community donations.
-          </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a className="btn-primary btn-large" href="#dashboard">See our impact</a>
-            <a className="btn-secondary btn-large" href={DONATE_URL} target="_blank" rel="noopener noreferrer">Donate</a>
+      <div className="hero-content">
+        <div className="hero-copy" data-reveal>
+          <h1>Small loans.<br />Small businesses<br /><span className="outline-word">moving.</span></h1>
+          <p className="hero-description">Microan provides low-interest {interestRateLabel} liquidity loans to small businesses, funded entirely by community donations.</p>
+          <div className="hero-actions">
+            <a className="btn-primary btn-large" href="#dashboard">See our impact <span aria-hidden="true">↗</span></a>
+            <a className="btn-secondary btn-large" href={APPLY_URL} target="_blank" rel="noopener noreferrer">Apply</a>
           </div>
         </div>
-
-        <div className="hero-orbit" data-reveal aria-label="Microan fund flow illustration">
-          <div className="orbit-ring">
-            <div className="orbit-hand teal-hand" />
-            <div className="orbit-hand sage-hand" />
-            <div className="fund-core">
-              <span>$5k</span>
-              <small>community fund</small>
+        <div className="fund-window" data-reveal aria-label="Community fund overview">
+          <div className="window-chrome"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><span>MICROAN / COMMUNITY FUND</span><span aria-hidden="true">↗</span></div>
+          <div className="window-body">
+            <div className="window-title"><span>Small fund. Real possibility.</span><span className="status-tag">Community-funded</span></div>
+            <div className="fund-total"><span>Community fund</span><strong>{formatCurrency(fundMetrics.communityFund)}</strong><p>Local capital. A shared way forward.</p></div>
+            <div className="window-stats"><div><span>Loans issued</span><strong>{fundMetrics.loansIssued}<small> loans</small></strong></div><div><span>Simple interest</span><strong>{interestRateLabel}</strong></div></div>
+            <div className="fund-allocation">
+              <div><strong>Capital at work</strong><span>{fundMetrics.deployedPercent}% deployed</span></div>
+              <div className="allocation-bar" aria-hidden="true">{allocationData.map(item => <span key={item.label} style={{ width: `${item.value}%`, backgroundColor: item.color }} />)}</div>
+              <p>{formatCurrency(deployedCapital, 2)} currently outstanding</p>
             </div>
+            <a className="window-link" href="#allocation">See where the money goes <span aria-hidden="true">→</span></a>
           </div>
         </div>
+      </div>
+      <div className="principles-strip" aria-label="Our principles">
+        <div className="principles-track" style={{ animationPlayState: marqueePaused ? 'paused' : undefined }}>{[0, 1].map(copy => <div className="principles-copy" aria-hidden={copy === 1 ? true : undefined} key={copy}>{credibilityMarkers.map(marker => <span key={marker}><i aria-hidden="true">✳</i>{marker}</span>)}</div>)}</div>
+        <button type="button" className="marquee-toggle" aria-label={marqueePaused ? 'Resume scrolling principles' : 'Pause scrolling principles'} onClick={() => setMarqueePaused(value => !value)}>{marqueePaused ? 'Play' : 'Pause'}</button>
       </div>
     </header>
   );
