@@ -4,6 +4,8 @@ export const fundMetrics = {
   communityFund: 9250,
   cumulativeLending: 8250,
   loansIssued: 11,
+  // Latest owner-supplied average; reconcile with cumulative lending before updating other metrics.
+  reportedAverageLoanSize: 3500,
   interestRateMin: 2,
   interestRateMax: 3,
   deployedPercent: 47,
@@ -32,8 +34,8 @@ export const interestSavings = {
 
 export const fundStats = [
   { label: 'Current fund value', value: formatCurrency(fundMetrics.communityFund), detail: 'Capital available for lending and reserves.' },
-  { label: 'Loans issued', value: String(fundMetrics.loansIssued), detail: `${formatCurrency(fundMetrics.cumulativeLending)} in cumulative lending through our community fund.` },
-  { label: 'Average loan size', value: formatCurrency(fundMetrics.cumulativeLending / fundMetrics.loansIssued), detail: `Based on ${formatCurrency(fundMetrics.cumulativeLending)} in cumulative lending across ${fundMetrics.loansIssued} loans.` },
+  { label: 'Loans issued', value: String(fundMetrics.loansIssued) },
+  { label: 'Average loan size', value: formatCurrency(fundMetrics.reportedAverageLoanSize) },
   { label: 'Funds deployed', value: `${fundMetrics.deployedPercent}%`, detail: `${formatCurrency(deployedCapital, 2)} currently outstanding in active loans, distinct from cumulative lending.` },
 ];
 
