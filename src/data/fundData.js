@@ -4,8 +4,8 @@ export const fundMetrics = {
   communityFund: 9250,
   cumulativeLending: 8250,
   loansIssued: 11,
-  // Latest owner-supplied average; reconcile with cumulative lending before updating other metrics.
-  reportedAverageLoanSize: 3500,
+  // Matches $8,250 in cumulative lending across 11 loans.
+  reportedAverageLoanSize: 750,
   interestRateMin: 2,
   interestRateMax: 3,
   deployedPercent: 47,
@@ -25,6 +25,7 @@ const microanRate = (fundMetrics.interestRateMin + fundMetrics.interestRateMax) 
 const alternativeRate = 32.8;
 const percentagePoints = Number((alternativeRate - microanRate).toFixed(1));
 export const interestSavings = {
+  principal: fundMetrics.cumulativeLending,
   microanRate,
   alternativeRate,
   termYears: 1,
@@ -33,10 +34,10 @@ export const interestSavings = {
 };
 
 export const fundStats = [
-  { label: 'Current fund value', value: formatCurrency(fundMetrics.communityFund), detail: 'Capital available for lending and reserves.' },
+  { label: 'Current fund value', value: formatCurrency(fundMetrics.communityFund) },
   { label: 'Loans issued', value: String(fundMetrics.loansIssued) },
   { label: 'Average loan size', value: formatCurrency(fundMetrics.reportedAverageLoanSize) },
-  { label: 'Funds deployed', value: `${fundMetrics.deployedPercent}%`, detail: `${formatCurrency(deployedCapital, 2)} currently outstanding in active loans, distinct from cumulative lending.` },
+  { label: 'Funds deployed', value: `${fundMetrics.deployedPercent}%` },
 ];
 
 export const allocationData = [

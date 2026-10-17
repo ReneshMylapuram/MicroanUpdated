@@ -32,7 +32,7 @@ export default function MoneyBreakdown() {
             </div>
           ))}
           <p className="pt-3 text-sm leading-6 text-ink/65">
-            Currently deployed capital is {formatCurrency(deployedCapital, 2)} of the {formatCurrency(fundMetrics.communityFund)} fund. Cumulative lending totals {formatCurrency(fundMetrics.cumulativeLending)} across all {fundMetrics.loansIssued} loans; it is not the current outstanding balance.{' '}
+            Currently deployed capital is {formatCurrency(deployedCapital, 2)} of the {formatCurrency(fundMetrics.communityFund)} fund, representing the current balance of active loans.{' '}
             Operating costs are intentionally narrow and reviewed alongside each public fund update.
           </p>
         </div>
